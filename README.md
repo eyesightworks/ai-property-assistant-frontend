@@ -1,54 +1,122 @@
-# React + TypeScript + Vite
+# AI Property Assistant Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend application for an AI-powered real estate description generator.
 
-Currently, two official plugins are available:
+This React application allows users to enter property details and generate professional, SEO-friendly property descriptions using an AI backend service.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- AI property description generation
+- Clean and responsive user interface
+- React + TypeScript frontend
+- API integration with NestJS backend
+- Real-time AI-generated property content
+- Simple property information form
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- React
+- TypeScript
+- Vite
+- Axios
+- CSS3
+- OpenRouter AI API (through backend)
+
+## Project Structure
+
+```text
+src
+├── components
+│   └── PropertyForm.tsx
+├── services
+│   └── aiService.ts
+├── App.tsx
+├── main.tsx
+├── App.css
+└── index.css
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## How It Works
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. User enters property information:
+   - Property title
+   - Property type
+   - Location
+   - Features
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+2. Frontend sends the data to the backend API.
+
+3. The AI service generates a professional property description.
+
+4. The generated description is displayed to the user.
+
+## API Integration
+
+Backend endpoint:
+
 ```
+POST http://localhost:3000/ai/generate-description
+```
+
+Example request:
+
+```json
+{
+  "title": "Luxury Apartment",
+  "type": "Apartment",
+  "location": "Ibadan, Nigeria",
+  "features": "3 Bedrooms, Swimming Pool, Modern Kitchen"
+}
+```
+
+Example response:
+
+```json
+{
+  "description": "Professional AI generated property description..."
+}
+```
+
+## Installation
+
+Clone repository:
+
+```bash
+git clone https://github.com/eyesightworks/ai-property-assistant-frontend.git
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+## Running Locally
+
+Start development server:
+
+```bash
+npm run dev
+```
+
+Application runs on:
+
+```
+http://localhost:5173
+```
+
+## Backend Repository
+
+The backend API is available here:
+
+https://github.com/eyesightworks/ai-property-assistant-backend
+
+## Author
+
+**ALAWODE ADEWALE AFEEZ**
+
+Full Stack Product Engineer
+
+GitHub:
+
+https://github.com/eyesightworks
