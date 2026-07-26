@@ -42,7 +42,6 @@ const PropertyForm = () => {
 
     try {
       await navigator.clipboard.writeText(description);
-
       setCopied(true);
 
       setTimeout(() => {
@@ -52,6 +51,15 @@ const PropertyForm = () => {
       console.error(error);
       alert("Failed to copy description.");
     }
+  };
+
+  const handleClear = () => {
+    setTitle("");
+    setType("");
+    setLocation("");
+    setFeatures("");
+    setDescription("");
+    setCopied(false);
   };
 
   return (
@@ -129,17 +137,34 @@ const PropertyForm = () => {
         />
       </div>
 
-      <button
-        onClick={handleGenerate}
-        disabled={loading}
+      <div
         style={{
-          padding: "12px 20px",
-          cursor: "pointer",
+          display: "flex",
+          gap: "10px",
           marginBottom: "20px",
         }}
       >
-        {loading ? "Generating..." : "Generate Description"}
-      </button>
+        <button
+          onClick={handleGenerate}
+          disabled={loading}
+          style={{
+            padding: "12px 20px",
+            cursor: "pointer",
+          }}
+        >
+          {loading ? "Generating..." : "Generate Description"}
+        </button>
+
+        <button
+          onClick={handleClear}
+          style={{
+            padding: "12px 20px",
+            cursor: "pointer",
+          }}
+        >
+          Clear
+        </button>
+      </div>
 
       {description && (
         <div
