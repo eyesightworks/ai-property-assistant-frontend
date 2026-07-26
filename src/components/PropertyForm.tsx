@@ -40,17 +40,12 @@ const PropertyForm = () => {
   const handleCopy = async () => {
     if (!description) return;
 
-    try {
-      await navigator.clipboard.writeText(description);
-      setCopied(true);
+    await navigator.clipboard.writeText(description);
+    setCopied(true);
 
-      setTimeout(() => {
-        setCopied(false);
-      }, 2000);
-    } catch (error) {
-      console.error(error);
-      alert("Failed to copy description.");
-    }
+    setTimeout(() => {
+      setCopied(false);
+    }, 2000);
   };
 
   const handleClear = () => {
@@ -65,15 +60,54 @@ const PropertyForm = () => {
   return (
     <div
       style={{
-        maxWidth: "700px",
-        margin: "40px auto",
-        padding: "20px",
-        fontFamily: "Arial",
+        width: "100%",
+        maxWidth: "760px",
+        background: "#ffffff",
+        borderRadius: "18px",
+        padding: "40px",
+        boxShadow: "0 12px 35px rgba(0,0,0,.08)",
       }}
     >
-      <h1>AI Property Description Generator</h1>
+      {/* Header */}
 
-      <div style={{ marginBottom: "15px" }}>
+      <div
+        style={{
+          textAlign: "center",
+          marginBottom: "35px",
+        }}
+      >
+        <div
+          style={{
+            fontSize: "54px",
+            marginBottom: "10px",
+          }}
+        >
+          🏡
+        </div>
+
+        <h1
+          style={{
+            fontSize: "34px",
+            color: "#1e3a8a",
+            marginBottom: "10px",
+          }}
+        >
+          Property Description Generator
+        </h1>
+
+        <p
+          style={{
+            color: "#6b7280",
+            fontSize: "17px",
+          }}
+        >
+          Create professional real estate listings in seconds.
+        </p>
+      </div>
+
+      {/* Property Title */}
+
+      <div style={{ marginBottom: "20px" }}>
         <label>Property Title</label>
 
         <input
@@ -83,13 +117,18 @@ const PropertyForm = () => {
           onChange={(e) => setTitle(e.target.value)}
           style={{
             width: "100%",
-            padding: "10px",
-            marginTop: "5px",
+            padding: "14px",
+            marginTop: "8px",
+            borderRadius: "8px",
+            border: "1px solid #d1d5db",
+            outline: "none",
           }}
         />
       </div>
 
-      <div style={{ marginBottom: "15px" }}>
+      {/* Property Type */}
+
+      <div style={{ marginBottom: "20px" }}>
         <label>Property Type</label>
 
         <input
@@ -99,57 +138,78 @@ const PropertyForm = () => {
           onChange={(e) => setType(e.target.value)}
           style={{
             width: "100%",
-            padding: "10px",
-            marginTop: "5px",
+            padding: "14px",
+            marginTop: "8px",
+            borderRadius: "8px",
+            border: "1px solid #d1d5db",
+            outline: "none",
           }}
         />
       </div>
 
-      <div style={{ marginBottom: "15px" }}>
+      {/* Location */}
+
+      <div style={{ marginBottom: "20px" }}>
         <label>Location</label>
 
         <input
           type="text"
-          placeholder="Ibadan, Nigeria"
+          placeholder="Lagos, Nigeria"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
           style={{
             width: "100%",
-            padding: "10px",
-            marginTop: "5px",
+            padding: "14px",
+            marginTop: "8px",
+            borderRadius: "8px",
+            border: "1px solid #d1d5db",
+            outline: "none",
           }}
         />
       </div>
 
-      <div style={{ marginBottom: "15px" }}>
+      {/* Features */}
+
+      <div style={{ marginBottom: "25px" }}>
         <label>Features</label>
 
         <textarea
           rows={6}
-          placeholder="3 Bedrooms, Swimming Pool, Modern Kitchen..."
+          placeholder="4 Bedrooms, Swimming Pool, Modern Kitchen, Security..."
           value={features}
           onChange={(e) => setFeatures(e.target.value)}
           style={{
             width: "100%",
-            padding: "10px",
-            marginTop: "5px",
+            padding: "14px",
+            marginTop: "8px",
+            borderRadius: "8px",
+            border: "1px solid #d1d5db",
+            resize: "vertical",
+            outline: "none",
           }}
         />
       </div>
 
+      {/* Buttons */}
+
       <div
         style={{
           display: "flex",
-          gap: "10px",
-          marginBottom: "20px",
+          gap: "12px",
+          flexWrap: "wrap",
+          marginBottom: "30px",
         }}
       >
         <button
           onClick={handleGenerate}
           disabled={loading}
           style={{
-            padding: "12px 20px",
-            cursor: "pointer",
+            background: "#2563eb",
+            color: "#fff",
+            border: "none",
+            borderRadius: "8px",
+            padding: "14px 24px",
+            fontWeight: "bold",
           }}
         >
           {loading ? "Generating..." : "Generate Description"}
@@ -158,25 +218,38 @@ const PropertyForm = () => {
         <button
           onClick={handleClear}
           style={{
-            padding: "12px 20px",
-            cursor: "pointer",
+            background: "#e5e7eb",
+            color: "#111827",
+            border: "none",
+            borderRadius: "8px",
+            padding: "14px 24px",
+            fontWeight: "bold",
           }}
         >
-          Clear
+          Clear Form
         </button>
       </div>
+
+      {/* Generated Description */}
 
       {description && (
         <div
           style={{
-            marginTop: "30px",
-            padding: "20px",
-            border: "1px solid #ddd",
-            borderRadius: "8px",
-            background: "#f8f8f8",
+            background: "#f9fafb",
+            border: "1px solid #e5e7eb",
+            borderRadius: "12px",
+            padding: "25px",
+            boxShadow: "0 5px 15px rgba(0,0,0,.05)",
           }}
         >
-          <h2>Generated Description</h2>
+          <h2
+            style={{
+              color: "#1e3a8a",
+              marginBottom: "18px",
+            }}
+          >
+            Generated Description
+          </h2>
 
           <p
             style={{
@@ -191,26 +264,37 @@ const PropertyForm = () => {
             onClick={handleCopy}
             style={{
               marginTop: "20px",
-              padding: "10px 18px",
-              cursor: "pointer",
+              background: "#16a34a",
+              color: "#fff",
+              border: "none",
+              borderRadius: "8px",
+              padding: "12px 22px",
+              fontWeight: "bold",
             }}
           >
-            📋 Copy Description
+            {copied ? "Copied!" : "Copy Description"}
           </button>
-
-          {copied && (
-            <p
-              style={{
-                color: "green",
-                marginTop: "10px",
-                fontWeight: "bold",
-              }}
-            >
-              ✓ Description copied!
-            </p>
-          )}
         </div>
       )}
+
+      <hr
+        style={{
+          marginTop: "40px",
+          border: "none",
+          borderTop: "1px solid #e5e7eb",
+        }}
+      />
+
+      <p
+        style={{
+          marginTop: "20px",
+          textAlign: "center",
+          color: "#6b7280",
+          fontSize: "14px",
+        }}
+      >
+        Built with React • TypeScript • NestJS • OpenRouter
+      </p>
     </div>
   );
 };
