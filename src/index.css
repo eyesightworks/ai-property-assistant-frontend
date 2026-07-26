@@ -1,8 +1,13 @@
+/* Global Reset */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
+
+/* Root */
 
 html,
 body,
@@ -11,32 +16,59 @@ body,
   min-height: 100vh;
 }
 
+
+/* Body */
+
 body {
   font-family:
     Inter,
-    "Segoe UI",
-    Roboto,
     Arial,
     Helvetica,
     sans-serif;
-  background: #f5f7fa;
-  color: #222;
-  line-height: 1.6;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8fafc,
+      #eef2ff
+    );
+
+  color: #1f2937;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-button,
-input,
-textarea {
-  font: inherit;
-}
 
-button {
-  cursor: pointer;
-}
+/* Links */
 
 a {
   text-decoration: none;
   color: inherit;
+}
+
+
+/* Buttons */
+
+button {
+  font-family: inherit;
+}
+
+
+/* Inputs */
+
+input,
+textarea {
+  font-family: inherit;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+  body {
+    background: #f8fafc;
+  }
+
 }
