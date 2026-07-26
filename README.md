@@ -1,17 +1,27 @@
 # AI Property Assistant Frontend
 
-Frontend application for an AI-powered real estate description generator.
+A modern React and TypeScript frontend application for generating professional real estate property descriptions using an AI-powered backend service.
 
-This React application allows users to enter property details and generate professional, SEO-friendly property descriptions using an AI backend service.
+The application allows users to enter property information and receive structured, marketing-ready property descriptions generated through an AI API integrated with a NestJS backend.
+
+## Live Demo
+
+🚀 https://ai-property-assistant-frontend.vercel.app
+
+## Screenshot
+
+Add application screenshots here.
 
 ## Features
 
-- AI property description generation
-- Clean and responsive user interface
-- React + TypeScript frontend
-- API integration with NestJS backend
-- Real-time AI-generated property content
-- Simple property information form
+- AI-powered real estate description generation
+- Responsive and mobile-friendly user interface
+- Modern property information form
+- Real-time API communication with backend services
+- Copy generated descriptions to clipboard
+- Clear form functionality
+- Loading states during AI generation
+- Clean component-based React architecture
 
 ## Tech Stack
 
@@ -20,7 +30,23 @@ This React application allows users to enter property details and generate profe
 - Vite
 - Axios
 - CSS3
-- OpenRouter AI API (through backend)
+- REST API Integration
+- OpenRouter AI Integration through NestJS backend API 
+
+## How It Works
+
+1. Users enter property details:
+
+   - Property title
+   - Property type
+   - Location
+   - Property features
+
+2. The frontend sends the information to the backend API.
+
+3. The backend communicates with an AI model to generate a professional property description.
+
+4. The generated content is displayed and can be copied by the user.
 
 ## Project Structure
 
@@ -36,26 +62,15 @@ src
 └── index.css
 ```
 
-## How It Works
-
-1. User enters property information:
-   - Property title
-   - Property type
-   - Location
-   - Features
-
-2. Frontend sends the data to the backend API.
-
-3. The AI service generates a professional property description.
-
-4. The generated description is displayed to the user.
-
 ## API Integration
 
 Backend endpoint:
-
 ```
-POST http://localhost:3000/ai/generate-description
+https://ai-property-assistant-backend.onrender.com
+```
+Endpoint:
+```
+POST /ai/generate-description
 ```
 
 Example request:
