@@ -9,6 +9,7 @@ const PropertyForm = () => {
 
   const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const handleGenerate = async () => {
     if (!title || !type || !location || !features) {
@@ -27,11 +28,29 @@ const PropertyForm = () => {
       });
 
       setDescription(result.description);
+      setCopied(false);
     } catch (error) {
       console.error(error);
       alert("Failed to generate description.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    if (!description) return;
+
+    try {
+      await navigator.clipboard.writeText(description);
+
+      setCopied(true);
+
+      setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch (error) {
+      console.error(error);
+      alert("Failed to copy description.");
     }
   };
 
@@ -116,6 +135,7 @@ const PropertyForm = () => {
         style={{
           padding: "12px 20px",
           cursor: "pointer",
+          marginBottom: "20px",
         }}
       >
         {loading ? "Generating..." : "Generate Description"}
@@ -141,6 +161,29 @@ const PropertyForm = () => {
           >
             {description}
           </p>
+
+          <button
+            onClick={handleCopy}
+            style={{
+              marginTop: "20px",
+              padding: "10px 18px",
+              cursor: "pointer",
+            }}
+          >
+            📋 Copy Description
+          </button>
+
+          {copied && (
+            <p
+              style={{
+                color: "green",
+                marginTop: "10px",
+                fontWeight: "bold",
+              }}
+            >
+              ✓ Description copied!
+            </p>
+          )}
         </div>
       )}
     </div>
