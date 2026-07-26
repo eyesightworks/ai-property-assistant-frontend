@@ -1,8 +1,8 @@
 # AI Property Assistant Frontend
 
-A modern React and TypeScript frontend application for generating professional real estate property descriptions using an AI-powered backend service.
+A React and TypeScript frontend application for generating professional real estate property descriptions through a NestJS backend API.
 
-The application allows users to enter property information and receive structured, marketing-ready property descriptions generated through an AI API integrated with a NestJS backend.
+Users can enter property details and receive structured, marketing-ready descriptions generated through an AI-powered backend workflow.
 
 ## Live Demo
 
@@ -10,7 +10,7 @@ The application allows users to enter property information and receive structure
 
 ## Screenshot
 
-Add application screenshots here.
+![AI Property Assistant Screenshot](./screenshots/ai-property-assistant.png)
 
 ## Features
 
@@ -31,7 +31,7 @@ Add application screenshots here.
 - Axios
 - CSS3
 - REST API Integration
-- OpenRouter AI Integration through NestJS backend API 
+- OpenRouter API integration through NestJS backend service
 
 ## How It Works
 
@@ -44,7 +44,7 @@ Add application screenshots here.
 
 2. The frontend sends the information to the backend API.
 
-3. The backend communicates with an AI model to generate a professional property description.
+3. The backend processes the request and uses an AI model to generate a professional property description.
 
 4. The generated content is displayed and can be copied by the user.
 
@@ -125,6 +125,14 @@ http://localhost:5173
 The backend API is available here:
 
 https://github.com/eyesightworks/ai-property-assistant-backend
+
+## Deployment
+
+Frontend:
+- Vercel
+
+Backend:
+- Render
 
 ## Author
 
